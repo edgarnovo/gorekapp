@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRekapp - Weather Intelligence for Strava</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Automatically enrich your Strava activities with detailed weather information including temperature, feels-like, and conditions.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏃‍♂️</text></svg>">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4837308997967761" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">🏃‍♂️</div>
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading GoRekapp...</div>
+        </div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="bg-decoration">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span class="nav-logo">🏃‍♂️</span>
+                <span class="nav-title">GoRekapp</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </nav>
+
+    <main class="main-content">
+            <!-- Hero Section -->
+            <section id="home" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="hero-title-main">Weather Intelligence</span>
+                        <span class="hero-title-sub">for Your Strava Activities</span>
+                    </h1>
+                    <p class="hero-description">
+                        Automatically enrich your running activities with intelligent weather analysis. 
+                        Get detailed impact insights, not just basic conditions.
+                    </p>
+                    
+                    <!-- Connection Card -->
+                    <div class="connection-card" id="connectionCard">
+                        <!-- Loading State -->
+                        <div class="card-state card-loading" id="loadingState">
+                            <div class="state-icon">
+                                <div class="pulse-ring"></div>
+                                <div class="pulse-ring pulse-ring-delay"></div>
+                                <span class="state-emoji">🔍</span>
+                            </div>
+                            <h3>Checking Connection</h3>
+                            <p>Verifying your Strava authorization...</p>
+                            <div class="loading-bar">
+                                <div class="loading-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- Disconnected State -->
+                        <div class="card-state card-connect" id="connectState" style="display: none;">
+                            <div class="state-icon">
+                                <span class="state-emoji">🚀</span>
+                            </div>
+                            <h3>Ready to Get Started?</h3>
+                            <p>Connect your Strava account to begin adding weather intelligence to your activities.</p>
+                            <button class="connect-button" id="connectButton">
+                                <span class="button-content">
+                                    <img src="/images/btn_strava_connect_with_orange.svg" 
+                                         alt="Connect with Strava" />
+                                </span>
+                                <div class="button-ripple"></div>
+                            </button>
+                        </div>
+
+                        <!-- Connected State -->
+                        <div class="card-state card-connected" id="connectedState" style="display: none;">
+                            <div class="state-icon">
+                                <span class="state-emoji">✅</span>
+                            </div>
+                            <h3>Successfully Connected! 🎉</h3>
+                            <p>Your Strava account is now linked. New activities will automatically receive intelligent weather analysis with performance impact insights.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Inline Ad Section 1 -->
+        <!--<section class="inline-ad-section">
+            <div class="inline-ad-container">
+                <div class="inline-ad-unit" id="inlineAd1">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-4837308997967761"
+                         data-ad-slot="7916919007"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                </div>
+            </div>
+        </section>-->
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-container">
+                <div class="section-header">
+                    <h2>Smart Weather Analysis</h2>
+                    <p>More than just basic conditions - get actionable insights</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card" data-aos="fade-up">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Performance Impact</h3>
+                        <p>Know how weather affects your performance with specific temperature and wind analysis</p>
+                        <div class="feature-example">
+                            <code>Challenging - rain with 18.5 km/h winds</code>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon">📊</div>
+                        <h3>Condition Analysis</h3>
+                        <p>Document and understand the conditions you experienced during your activities</p>
+                        <div class="feature-example">
+                            <code>Dangerous - extreme temperature (42.1°C)</code>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-icon">💪</div>
+                        <h3>Training Optimization</h3>
+                        <p>Understand ideal conditions and plan your training around weather patterns</p>
+                        <div class="feature-example">
+                            <code>Excellent - ideal conditions (22.3°C, light winds)</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works-section">
+            <div class="how-it-works-container">
+                <div class="section-header">
+                    <h2>How It Works</h2>
+                    <p>Three simple steps to weather-enhanced activities</p>
+                </div>
+                
+                <div class="steps-timeline">
+                    <div class="step-item" data-aos="fade-right">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Connect Your Account</h3>
+                            <p>Authorize GoRekapp to access your Strava activities with our secure OAuth integration.</p>
+                        </div>
+                        <div class="step-visual">
+                            <div class="step-icon">🔗</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-connector"></div>
+
+                    <!-- Inline Ad Section 2 -->
+                    <!--<div class="inline-ad-section inline-ad-between-steps">
+                        <div class="inline-ad-container">
+                            <div class="inline-ad-unit" id="inlineAd2">
+                                <ins class="adsbygoogle"
+                                     style="display:block"
+                                     data-ad-client="ca-pub-4837308997967761"
+                                     data-ad-slot="1737264286"
+                                     data-ad-format="auto"
+                                     data-full-width-responsive="true"></ins>
+                            </div>
+                        </div>
+                    </div>-->
+
+                    <div class="step-connector"></div>
+                    
+                    <div class="step-item step-reverse" data-aos="fade-left">
+                        <div class="step-visual">
+                            <div class="step-icon">🏃‍♂️</div>
+                        </div>
+                        <div class="step-content">
+                            <h3>Record Your Activity</h3>
+                            <p>Continue using Strava normally. Run or exercise anywhere in the world.</p>
+                        </div>
+                        <div class="step-number">2</div>
+                    </div>
+                    
+                    <div class="step-connector"></div>
+                    
+                    <div class="step-item" data-aos="fade-right">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Smart Weather Analysis Added</h3>
+                            <p>Intelligent weather impact analysis is instantly added to your activity description with actionable insights.</p>
+                            
+                            <div class="strava-example-card">
+                                <div class="strava-header">
+                                    <div class="strava-avatar">🏃‍♂️</div>
+                                    <div class="strava-info">
+                                        <strong>Morning Run</strong>
+                                        <span class="strava-stats">5.2 km • 25:14 • 4:52/km</span>
+                                    </div>
+                                </div>
+                                <div class="strava-description">
+                                    Great morning run through the park! Feeling strong today.
+                                    
+                                    <div class="weather-addition">
+                                        <div class="weather-label">Added to your activity:</div>
+                                        🌤️ Partly cloudy, 18.5°C (feels like 16.2°C), 73% humidity, wind 12.3 km/h (↓ S)
+                                        <div class="impact-addition">Weather Impact: Good - comfortable conditions (18.5°C)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-visual">
+                            <div class="step-icon">🌤️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inline Ad Section 3 -->
+        <!--<section class="inline-ad-section">
+            <div class="inline-ad-container">
+                <div class="inline-ad-unit" id="inlineAd3">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-4837308997967761"
+                         data-ad-slot="7193319684"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                </div>
+            </div>
+        </section>-->
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="contact-container">
+                <div class="section-header">
+                    <h2>Get In Touch</h2>
+                    <p>Questions? Feedback? We're here to help!</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">📧</div>
+                            <h3>Support</h3>
+                            <p>Technical issues or account help</p>
+                            <a href="mailto:support@gorekapp.com" class="contact-link">support@gorekapp.com</a>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-icon">💡</div>
+                            <h3>Feedback</h3>
+                            <p>Ideas and feature requests</p>
+                            <a href="mailto:feedback@gorekapp.com" class="contact-link">feedback@gorekapp.com</a>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-icon">👋</div>
+                            <h3>General</h3>
+                            <p>Questions about our service</p>
+                            <a href="mailto:hello@gorekapp.com" class="contact-link">hello@gorekapp.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-note">
+                        <p><strong>Quick Response:</strong> We typically respond within 12-24 hours. For faster support, please include your Strava username and describe any specific issues you're experiencing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">🏃‍♂️</span>
+                    <span class="footer-title">GoRekapp</span>
+                </div>
+                <p class="footer-description">
+                    Weather intelligence for your Strava activities.
+                </p>
+                <div class="footer-links">
+                    <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
+                    <a href="/terms-of-service.html" class="footer-link">Terms of Service</a>
+                    <a href="/about.html" class="footer-link">About</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
