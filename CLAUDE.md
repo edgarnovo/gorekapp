@@ -6,13 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # Run locally (Development environment, http://localhost:5280 / https://localhost:7192)
-dotnet run --project GoRekapp/GoRekapp.App.csproj --environment Development
+dotnet run --project src/GoRekapp.App/GoRekapp.App.csproj --environment Development
 
 # Build
-dotnet build GoRekapp/GoRekapp.App.csproj
+dotnet build src/GoRekapp.App/GoRekapp.App.csproj
 
 # Publish (Linux x64 self-contained)
-dotnet publish GoRekapp/GoRekapp.App.csproj -c Release -r linux-x64
+dotnet publish src/GoRekapp.App/GoRekapp.App.csproj -c Release -r linux-x64
 
 # OpenAPI explorer (only available in Development)
 # Navigate to /openapi/v1.json after running locally
