@@ -25,19 +25,23 @@ A weather intelligence service for Strava athletes. GoRekapp automatically enric
 ## Project Structure
 
 ```
-GoRekapp/
-├── Controllers/          # API endpoints (Auth, Webhook)
-├── Services/             # Business logic (Strava, OAuth)
-├── Repositories/         # Azure Table Storage access
-├── Models/
-│   ├── Constants/        # App-wide constants
-│   ├── Domain/           # Entity models
-│   ├── Exceptions/       # Custom exceptions with error codes
-│   ├── Requests/         # Incoming request DTOs
-│   └── Responses/        # API response DTOs
-├── Configurations/       # Typed config classes
-├── wwwroot/              # Static frontend (index.html, app.js, styles.css)
-└── GoRekapp.App.csproj
+gorekapp/
+├── assets/               # Images and static assets
+├── src/
+│   └── GoRekapp.App/
+│       ├── Controllers/          # API endpoints (Auth, Webhook)
+│       ├── Services/             # Business logic (Strava, OAuth)
+│       ├── Repositories/         # Azure Table Storage access
+│       ├── Models/
+│       │   ├── Constants/        # App-wide constants
+│       │   ├── Domain/           # Entity models
+│       │   ├── Exceptions/       # Custom exceptions with error codes
+│       │   ├── Requests/         # Incoming request DTOs
+│       │   └── Responses/        # API response DTOs
+│       ├── Configurations/       # Typed config classes
+│       ├── wwwroot/              # Static frontend (index.html, app.js, styles.css)
+│       └── GoRekapp.App.csproj
+└── GoRekapp.slnx
 ```
 
 ## Getting Started
@@ -75,10 +79,10 @@ Authentication to Azure Table Storage uses **Managed Identity** — no connectio
 
 ```bash
 # Restore dependencies
-dotnet restore GoRekapp/GoRekapp.App.csproj
+dotnet restore src/GoRekapp.App/GoRekapp.App.csproj
 
 # Run in Development mode
-dotnet run --project GoRekapp/GoRekapp.App.csproj --environment Development
+dotnet run --project src/GoRekapp.App/GoRekapp.App.csproj --environment Development
 
 # HTTPS: https://localhost:7192
 # HTTP:  http://localhost:5280
@@ -88,10 +92,10 @@ dotnet run --project GoRekapp/GoRekapp.App.csproj --environment Development
 
 ```bash
 # Debug build
-dotnet build GoRekapp/GoRekapp.App.csproj
+dotnet build src/GoRekapp.App/GoRekapp.App.csproj
 
 # Production publish (Linux x64, self-contained)
-dotnet publish GoRekapp/GoRekapp.App.csproj -c Release -r linux-x64
+dotnet publish src/GoRekapp.App/GoRekapp.App.csproj -c Release -r linux-x64
 ```
 
 ## API Endpoints
